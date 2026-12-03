@@ -23,7 +23,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Product', name: `Arimis
     <article class="sheet" aria-labelledby="code">
       <div class="sheet__ph">
         <span class="sheet__tick"></span><span class="sheet__tick"></span><span class="sheet__tick"></span><span class="sheet__tick"></span>
-        {p.img && <img src={img('p/' + p.img)} alt={fill(sp.photo, { code: p.code, group: cat.name[lang] })} width="480" height="480" fetchpriority="high" data-reveal="up" data-intro />}
+        {p.img && <img src={img('p/' + p.img)} alt={fill(sp.photo, { code: p.code, group: cat.name[lang] })} width="480" height="480" fetchpriority="high" />}
       </div>
       <div class="sheet__block">
         <div class="sheet__cell">
@@ -45,7 +45,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Product', name: `Arimis
       <div class="sheet__strip">
         <div><span class="label">{sp.sheet}</span><img src={img('c/logo.png')} alt="Arimis" width="233" height="66" loading="lazy" /></div>
         <div><span class="label">{sp.sheetNo}</span><span class="mono tnum">{String(idx + 1).padStart(3, '0')} / {products.length}</span></div>
-        <div><span class="label">{sp.scale}</span><span>{sp.scaleV}</span></div>
+        <div><span class="label">{t[lang].category.ground}</span><span>{cat.groundName[lang]}</span></div>
         <div><span class="label">{t[lang].footer.address}</span><span>İnegöl, TR</span></div>
       </div>
     </article>

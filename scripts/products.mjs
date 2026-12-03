@@ -22,7 +22,7 @@ for (const p of list) {
   const key = norm(p.n);
   let e = byKey.get(key);
   if (!e) {
-    const [rawCode, note] = p.n.split(/\s*[–—]\s*/);
+    const [rawCode, note] = p.n.split(/\s*[–—]\s*|(?<=[0-9A-Z])-\s+(?=[A-Z][a-z])/);
     e = { code: rawCode.replace(/\s*\/\s*/g, ' / ').trim(), note: note ? note.replace(/\s*\/\s*/g, ' / ').trim() : undefined, cats: [], img: p.i ? p.i.replace(/\.jpe?g$/i, '.webp') : null, spec: SPEC[norm(rawCode)] || [] };
     byKey.set(key, e);
   }

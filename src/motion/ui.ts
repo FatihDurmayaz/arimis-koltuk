@@ -52,7 +52,10 @@ export function startUI() {
       const list = document.querySelector<HTMLElement>('[data-index]')!;
       on(list, 'pointermove', ((e: PointerEvent) => {
         const row = (e.target as HTMLElement).closest<HTMLElement>('[data-row]');
-        x(e.clientX + 24); y(e.clientY - preview.offsetHeight / 2);
+        // never cover the group name: sit right of the pointer and right of the name
+        const lab = row?.querySelector('.idx__label')?.getBoundingClientRect();
+        const px = Math.max(e.clientX + 28, lab ? lab.right + 40 : 0);
+        x(Math.min(px, innerWidth - preview.offsetWidth - 16)); y(e.clientY - preview.offsetHeight / 2);
         if (row) show(row.dataset.img!); else hide();
       }) as EventListener);
       on(list, 'pointerleave', hide);

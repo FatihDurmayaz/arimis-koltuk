@@ -18,7 +18,7 @@ const items = [
     <ul>
       {items.map((i) => <li><a class="draw" href={u(i.href)} aria-current={current === i.k ? 'page' : undefined}>{i.label}</a></li>)}
     </ul>
-    <a class="hdr__lang" href={u(alt)} hreflang={lang === 'tr' ? 'en' : 'tr'} lang={lang === 'tr' ? 'en' : 'tr'} aria-label={s.langLabel} data-astro-reload>{s.langShort}</a>
+    <a class="hdr__lang" href={u(alt)} hreflang={lang === 'tr' ? 'en' : 'tr'} lang={lang === 'tr' ? 'en' : 'tr'} title={s.langLabel} data-astro-reload><span aria-hidden="true">{s.langShort}</span><span class="sr-only">{s.langLabel}</span></a>
     <a class="btn btn--small" href={u(routes.contact[lang])}>{s.quote}<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="mnav" data-menu-open>{s.menu}</button>
   </nav>

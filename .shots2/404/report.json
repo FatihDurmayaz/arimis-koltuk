@@ -1,0 +1,233 @@
+{
+  "url": "http://127.0.0.1:4400/__shoot-missing-page-1796322215917",
+  "errors": [],
+  "failed": [
+    "[desktop] 404 http://127.0.0.1:4400/__shoot-missing-page-1796322215917"
+  ],
+  "desktop": {
+    "loadMs": 80,
+    "loaderMs": null,
+    "settledMs": 2361,
+    "vitals": {
+      "lcpMs": 80,
+      "lcpElement": "p.muted",
+      "cls": 0
+    },
+    "height": 1851,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "Burada\nzemin bitti."
+    ],
+    "smallTargets": [
+      "Home 49x21"
+    ],
+    "glHidden": [],
+    "title": "Sayfa bulunamadı · Page not found | Arimis Koltuk Sistemleri",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 33
+    },
+    "nav": {
+      "href": "/",
+      "scrollYAfter": 0,
+      "title": "Arimis Koltuk Sistemleri | Traktör ve forklift koltukları"
+    },
+    "idleMotion": false,
+    "idleAt": null
+  },
+  "mobile": {
+    "throttled": true,
+    "loadMs": 2399,
+    "loaderMs": null,
+    "settledMs": 4492,
+    "vitals": {
+      "lcpMs": 1052,
+      "lcpElement": "p",
+      "cls": 0.001
+    },
+    "height": 1812,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "Burada\nzemin bitti."
+    ],
+    "smallTargets": [
+      "Home 44x18"
+    ],
+    "glHidden": [],
+    "title": "Sayfa bulunamadı · Page not found | Arimis Koltuk Sistemleri",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 17
+    }
+  },
+  "files": [
+    "/Users/fatih/Arimis/web/.shots2/404/d-00-firstpaint.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-01-hero.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-02-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-03-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-04-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-05-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-06-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-07-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-90-transition-a.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-90-transition-b.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-90-transition-c.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-91-after-nav.png",
+    "/Users/fatih/Arimis/web/.shots2/404/d-92-back.png",
+    "/Users/fatih/Arimis/web/.shots2/404/k-01-focus.png",
+    "/Users/fatih/Arimis/web/.shots2/404/k-02-focus.png",
+    "/Users/fatih/Arimis/web/.shots2/404/k-03-focus.png",
+    "/Users/fatih/Arimis/web/.shots2/404/k-04-focus.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-01-rest.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-01-hover.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-02-rest.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-02-hover.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-03-rest.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-03-hover.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-04-rest.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-04-hover.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-05-rest.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-05-hover.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-06-rest.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-06-hover.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-07-rest.png",
+    "/Users/fatih/Arimis/web/.shots2/404/h-07-hover.png",
+    "/Users/fatih/Arimis/web/.shots2/404/m-01-hero.png",
+    "/Users/fatih/Arimis/web/.shots2/404/m-02-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/m-03-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/m-04-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/m-05-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/m-06-scroll.png",
+    "/Users/fatih/Arimis/web/.shots2/404/r-01-hero.png",
+    "/Users/fatih/Arimis/web/.shots2/404/r-02-mid.png"
+  ],
+  "notes": [
+    "desktop FPS runs headless on a software GPU: treat it as a floor, not a measurement of real hardware",
+    "mobile runs at 4x CPU slowdown on slow 4G: mobile.vitals and mobile.scrollFps are the numbers that count",
+    "loadMs: ms from navigation to the load event, null if it had not fired after 30 s (desktop) or 60 s (phone); a heavy page takes long, while visitors see content at vitals.lcpMs. loaderMs: ms until the #loader ended, null when the page has none",
+    "settledMs: ms from navigation by which the first screen stopped changing, never before the fixed wait. null: still changing at the cap, either a long intro or continuous motion (a live shader, video); d-01-hero / m-01-hero tell which. reduced.moving: the screen was still changing 1.5 s after load with reduced motion on"
+  ],
+  "keyboard": {
+    "stops": [
+      "a \"İçeriğe geç\"",
+      "a \"Arimis Koltuk Sistemleri, ana sayfa\"",
+      "a \"Ürünler\"",
+      "a \"Hakkımızda\"",
+      "a \"İletişim\"",
+      "a \"EN English\"",
+      "a \"Teklif iste\"",
+      "a \"Home\"",
+      "a \"Ürünler\"",
+      "a \"Ana sayfa\"",
+      "a \"Teklif isteyin\"",
+      "a \"sales@arimisseat.com\""
+    ],
+    "skipLinkFirst": false,
+    "noVisibleFocus": [],
+    "invisibleFocus": [],
+    "stuck": false
+  },
+  "hover": {
+    "targets": [
+      {
+        "shot": "h-01",
+        "label": "a \"Home\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "backgroundSize"
+        ]
+      },
+      {
+        "shot": "h-02",
+        "label": "a \"Ürünler\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "borderColor",
+          "transform",
+          "translate"
+        ]
+      },
+      {
+        "shot": "h-03",
+        "label": "a \"Ana sayfa\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "color",
+          "textDecorationColor",
+          "borderColor",
+          "transform"
+        ]
+      },
+      {
+        "shot": "h-04",
+        "label": "a \"Arimis Koltuk Sistemleri, ana sayfa\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "translate"
+        ]
+      },
+      {
+        "shot": "h-05",
+        "label": "a \"Ürünler\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "backgroundSize"
+        ]
+      },
+      {
+        "shot": "h-06",
+        "label": "a \"English\"",
+        "interactive": true,
+        "primary": true,
+        "react": "color",
+        "changed": [
+          "color",
+          "backgroundColor",
+          "borderColor",
+          "textDecorationColor"
+        ]
+      },
+      {
+        "shot": "h-07",
+        "label": "a \"Teklif iste\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "borderColor",
+          "transform",
+          "translate"
+        ]
+      }
+    ],
+    "noHoverChange": [],
+    "colorOnly": [
+      "h-06 a \"English\""
+    ],
+    "covered": [],
+    "cursorFollower": false
+  },
+  "reduced": {
+    "hiddenText": 0,
+    "moving": false
+  },
+  "a11y": {
+    "violations": [],
+    "serious": 0,
+    "contrastNeedsReview": 16
+  }
+}

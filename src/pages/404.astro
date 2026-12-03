@@ -12,12 +12,11 @@ const s = t.tr.notFound, e = t.en.notFound;
     <div class="nf__foot">
       <div style="display:grid;gap:.5rem">
         <p>{s.lead}</p>
-        <p class="muted" lang="en">{e.lead}</p>
+        <p class="muted" lang="en">{e.lead} <a class="link" href={u(routes.home.en)}>{e.home}</a></p>
       </div>
       <div>
         <a class="btn" href={u(routes.products.tr)}>{t.tr.nav.products}<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--ghost" href={u(routes.home.tr)}>{s.home}</a>
-        <a class="btn btn--ghost" href={u(routes.home.en)} lang="en">{e.home}</a>
       </div>
     </div>
   </section>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { t, routes, type Lang } from '../data/site';
 import { img } from '../lib/url';
+import Trace from '../components/Trace.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang].about;
@@ -12,6 +13,7 @@ const other: Lang = lang === 'tr' ? 'en' : 'tr';
     <header class="phead">
       <p class="label" style="margin-bottom:1rem">{s.title}</p>
       <h1 class="display" data-split="lines" data-intro>{s.h1}</h1>
+      <div class="about__trace" data-stage><Trace ground="drive" amp={30} always /></div>
     </header>
     <section class="grid about__cols section--tight" aria-label={s.title}>
       <p class="about__lead">{s.lead}</p>

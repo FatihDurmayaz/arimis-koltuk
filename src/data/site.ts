@@ -293,7 +293,7 @@ export const fill = (s: string, v: Record<string, string | number>) => s.replace
 
 // Part descriptions come from the archived catalog in English; Turkish versions below.
 const noteTrMap: Record<string, string> = {
-  'Air suspension': 'Havalı süspansiyon', 'Mechanical suspension': 'Mekanik süspansiyon', 'Height adjustable suspension': 'Yüksekliği ayarlanabilir süspansiyon',
+  'Air suspension': 'Havalı süspansiyon', 'Fixed base suspension': 'Sabit tabanlı süspansiyon', 'Angled fixed base suspension': 'Açılı sabit tabanlı süspansiyon', 'Mechanical suspension': 'Mekanik süspansiyon', 'Height adjustable suspension': 'Yüksekliği ayarlanabilir süspansiyon',
   'Replacement bottom cushion (F1)': 'Yedek oturak minderi (F1)', 'Replacement back cushion (F1)': 'Yedek sırt minderi (F1)',
   'Cushion set rail style': 'Raylı tip minder seti', 'Replacement cushion set': 'Yedek minder seti',
   'Air compressor': 'Hava kompresörü', 'Swivel kit 36 stage adj.': 'Döner tabla kiti, 36 kademe', 'Operator presence switch': 'Operatör varlık sensörü',

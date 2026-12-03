@@ -1,0 +1,166 @@
+{
+  "url": "http://127.0.0.1:4400/urun/t1-es-201/",
+  "errors": [],
+  "failed": [],
+  "desktop": {
+    "loadMs": 173,
+    "loaderMs": null,
+    "settledMs": 2454,
+    "vitals": {
+      "lcpMs": 168,
+      "lcpElement": "img",
+      "cls": 0
+    },
+    "height": 2397,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "T1-ES-201"
+    ],
+    "smallTargets": [
+      "Traktör ve biçerdöver 166x21"
+    ],
+    "glHidden": [],
+    "title": "T1-ES-201, Traktör ve biçerdöver | Arimis Koltuk Sistemleri",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 17
+    },
+    "idleMotion": true,
+    "idleAt": "35%"
+  },
+  "mobile": {
+    "throttled": true,
+    "loadMs": 2561,
+    "loaderMs": null,
+    "settledMs": 4566,
+    "vitals": {
+      "lcpMs": 1124,
+      "lcpElement": "img",
+      "cls": 0
+    },
+    "height": 4974,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "T1-ES-201"
+    ],
+    "smallTargets": [
+      "Traktör ve biçerdöver 149x18"
+    ],
+    "glHidden": [],
+    "title": "T1-ES-201, Traktör ve biçerdöver | Arimis Koltuk Sistemleri",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 17
+    }
+  },
+  "files": "30 screenshots in /Users/fatih/Arimis/web/.shots2/product",
+  "notes": [
+    "desktop FPS runs headless on a software GPU: treat it as a floor, not a measurement of real hardware",
+    "mobile runs at 4x CPU slowdown on slow 4G: mobile.vitals and mobile.scrollFps are the numbers that count",
+    "loadMs: ms from navigation to the load event, null if it had not fired after 30 s (desktop) or 60 s (phone); a heavy page takes long, while visitors see content at vitals.lcpMs. loaderMs: ms until the #loader ended, null when the page has none",
+    "settledMs: ms from navigation by which the first screen stopped changing, never before the fixed wait. null: still changing at the cap, either a long intro or continuous motion (a live shader, video); d-01-hero / m-01-hero tell which. reduced.moving: the screen was still changing 1.5 s after load with reduced motion on"
+  ],
+  "keyboard": {
+    "stops": [
+      "a \"İçeriğe geç\"",
+      "a \"Arimis Koltuk Sistemleri, ana sayfa\"",
+      "a \"Ürünler\"",
+      "a \"Hakkımızda\"",
+      "a \"İletişim\"",
+      "a \"EN English\"",
+      "a \"Teklif iste\"",
+      "a \"ÜRÜNLER\"",
+      "a \"TRAKTÖR VE BİÇERDÖVER\"",
+      "a \"Traktör ve biçerdöver\"",
+      "a \"Bu model için teklif iste\"",
+      "a \"Teknik çizim iste\""
+    ],
+    "skipLinkFirst": false,
+    "noVisibleFocus": [],
+    "invisibleFocus": [],
+    "stuck": false
+  },
+  "hover": {
+    "targets": [
+      {
+        "shot": "h-01",
+        "label": "a \"Ürünler\"",
+        "interactive": true,
+        "primary": true,
+        "react": "color",
+        "changed": [
+          "color",
+          "borderColor",
+          "textDecorationLine",
+          "textDecorationColor"
+        ]
+      },
+      {
+        "shot": "h-02",
+        "label": "a \"Traktör ve biçerdöver\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "backgroundSize"
+        ]
+      },
+      {
+        "shot": "h-03",
+        "label": "a \"Bu model için teklif iste\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "borderColor",
+          "transform",
+          "translate"
+        ]
+      },
+      {
+        "shot": "h-04",
+        "label": "a \"Teknik çizim iste\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "color",
+          "textDecorationColor",
+          "borderColor",
+          "transform",
+          "translate"
+        ]
+      },
+      {
+        "shot": "h-05",
+        "label": "a \"T1-EA-201 Traktör ve biçerdöver\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "clipPath",
+          "backgroundSize"
+        ]
+      }
+    ],
+    "noHoverChange": [],
+    "colorOnly": [
+      "h-01 a \"Ürünler\""
+    ],
+    "covered": [],
+    "cursorFollower": false
+  },
+  "reduced": {
+    "hiddenText": 0,
+    "moving": false
+  },
+  "a11y": {
+    "violations": [],
+    "serious": 0,
+    "contrastNeedsReview": 28
+  }
+}

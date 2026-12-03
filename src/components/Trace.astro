@@ -10,7 +10,7 @@ else if (ground === 'end') {
   // the 404: the ground runs out and drops away, the seat line stops in mid air
   const t = staticTrace('field', 1000, 50, amp, 160, 2, 12);
   const cut = (s: string, max: number) => s.trim().split(' ').filter((pt) => +pt.split(',')[0] <= max).join(' ');
-  d = { h: cut(t.h, 640) + ' 646,62 652,140 660,400', y: cut(t.y, 610) };
+  d = { h: cut(t.h, 640) + ' 644,70 648,99', y: cut(t.y, 610) };
 } else d = staticTrace(ground, 1000, 50, amp);
 ---
 <div class:list={['trace', cls]} data-trace={live && ground !== 'flat' && ground !== 'end' ? ground : undefined} data-amp={amp} data-always={always ? '' : undefined} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>

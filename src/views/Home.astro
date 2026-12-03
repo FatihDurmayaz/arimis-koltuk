@@ -29,7 +29,7 @@ const cs = countries[lang];
     </div>
     <div class="grid hero__foot">
       <p class="hero__where mono muted"><span>{s.hero.where}</span><span>{lang === 'tr' ? 'Türkiye' : 'Türkiye'}</span></p>
-      <p class="hero__lead" data-reveal="fade" data-intro data-delay="0.5">{s.hero.lead}</p>
+      <p class="hero__lead">{s.hero.lead}</p>
       <a class="hero__cta btn" href={u(routes.products[lang])}>{s.hero.cta}<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
@@ -45,7 +45,7 @@ const cs = countries[lang];
           <a class="idx__row" href={u(routes.category(c, lang))} data-row data-img={img('c/' + c.img)}>
             <img class="idx__thumb" src={img('c/' + c.img)} alt="" width="160" height="160" loading="lazy" />
             <span class="idx__count mono muted tnum">{count(c.key)} {s.index.models}</span>
-            <span class="idx__name">{c.name[lang]}<span class="idx__short">{c.short[lang]}</span></span>
+            <span class="idx__name"><span class="idx__label">{c.name[lang]}</span><span class="idx__short">{c.short[lang]}</span></span>
             <span class="idx__ground mono muted">{s.index.ground}: {c.groundName[lang]}</span>
             <Trace ground={c.ground} class="idx__trace" amp={26} />
           </a>
@@ -83,7 +83,7 @@ const cs = countries[lang];
     <h2 class="label facts__title" id="facts-title">{s.facts.title}</h2>
     <dl class="facts__list">
       {s.facts.items.map((f) => (
-        <div class="facts__item" data-reveal="up">
+        <div class="facts__item">
           <dt>{f.l}</dt>
           <dd>{fill(f.v, { n: products.length })}</dd>
         </div>
@@ -97,9 +97,8 @@ const cs = countries[lang];
     <p class="export__text" data-split="lines">
       {s.export.pre}{' '}
       {cs.map((c, i) => (
-        <><b>{c}</b>{i < cs.length - 2 ? ', ' : i === cs.length - 2 ? (lang === 'tr' ? ' ve ' : ' and ') : ''}</>
+        <><span class="nw"><b>{c}</b>{i < cs.length - 2 ? ',' : i === cs.length - 1 ? s.export.post : ''}</span>{i < cs.length - 2 ? ' ' : i === cs.length - 2 ? (lang === 'tr' ? ' ve ' : ' and ') : ''}</>
       ))}
-      {s.export.post}
     </p>
   </section>
 </Base>
