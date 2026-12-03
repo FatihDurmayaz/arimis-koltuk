@@ -20,8 +20,8 @@ npm run dev            # http://localhost:4321/arimis-koltuk/
 `astro.config.mjs` içinde `SITE` ve `BASE` varsayılanı `https://fatihdurmayaz.github.io/arimis-koltuk/`.
 Kendi alan adı alınırsa: `SITE=https://alanadi.com BASE=/` ve `public/robots.txt` güncellenir.
 
-1. Bu klasörü bir GitHub deposunun `main` dalına gönderin.
-2. Depo → Settings → Pages → Source: **GitHub Actions**.
-3. `.github/workflows/deploy.yml` her push'ta derleyip yayınlar.
+1. `npm run deploy` derleyip `gh-pages` dalına gönderir (scripts/deploy.sh).
+2. Depo → Settings → Pages → Source: `gh-pages` dalı.
+3. Her güncellemede yeniden `npm run deploy`.
 
 Yerel kontrol: `BASE=/ npm run build && npx serve dist`.
