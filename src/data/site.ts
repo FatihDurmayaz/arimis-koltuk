@@ -172,10 +172,10 @@ export const t = {
       lead: 'F10 / MA2: hava körüklü, pnömatik süspansiyonlu bir traktör ve forklift koltuğu. Kataloğun geri kalanı bu parçaların farklı birleşimleri.',
       img: 'Hava körüklü pnömatik süspansiyonu, kolçakları ve baş desteğiyle siyah kumaş Arimis F10 / MA2 operatör koltuğu',
       chapters: [
-        { k: 'Süspansiyon', h: 'Pnömatik ya da mekanik', p: 'Pnömatik modellerde 12 V veya 24 V ile çalışan hava körüğü; mekanik modellerde yay, makas mekanizması ya da kauçuk yay. Model kodundaki MA havalı, MM mekanik süspansiyon ünitesini gösterir.' },
-        { k: 'Sırt ve bel', h: 'Saatlerce dik oturmak için', p: 'Mekanik bel desteği, 30 dereceye kadar sırt ayarı, saran ya da trapez sırtlık. Taban 116 derece sabit ya da 5 açıda ayarlanır.' },
-        { k: 'Kolçak ve tabla', h: 'Kabine göre ayar', p: 'Katlanır kolçaklar, 160 mm kızak, 4 kademeli yükseklik ayarı ve forkliftler için opsiyonel 36 kademeli döner tabla.' },
-        { k: 'Kaplama', h: 'Vinil, kumaş ya da dikişli', p: 'Siyah, sarı, mavi ya da kırmızı vinil; kumaş; dikişli kaplama. Renk ve malzeme siparişe göre seçilir.' },
+        { m: '50 78', k: 'Süspansiyon', h: 'Pnömatik ya da mekanik', p: 'Pnömatik modellerde 12 V veya 24 V ile çalışan hava körüğü; mekanik modellerde yay, makas mekanizması ya da kauçuk yay. Model kodundaki MA havalı, MM mekanik süspansiyon ünitesini gösterir.' },
+        { m: '60 28', k: 'Sırt ve bel', h: 'Saatlerce dik oturmak için', p: 'Mekanik bel desteği, 30 dereceye kadar sırt ayarı, saran ya da trapez sırtlık. Taban 116 derece sabit ya da 5 açıda ayarlanır.' },
+        { m: '83 44', k: 'Kolçak ve tabla', h: 'Kabine göre ayar', p: 'Katlanır kolçaklar, 160 mm kızak, 4 kademeli yükseklik ayarı ve forkliftler için opsiyonel 36 kademeli döner tabla.' },
+        { m: '24 97', k: 'Kaplama', h: 'Vinil, kumaş ya da dikişli', p: 'Siyah, sarı, mavi ya da kırmızı vinil; kumaş; dikişli kaplama. Renk ve malzeme siparişe göre seçilir.' },
       ],
     },
     facts: { title: 'Rakamlarla', items: [
@@ -237,10 +237,10 @@ export const t = {
       lead: 'F10 / MA2: a tractor and forklift seat with an air bellow and pneumatic suspension. The rest of the catalog combines the same parts in other ways.',
       img: 'Black cloth Arimis F10 / MA2 operator seat with air bellow pneumatic suspension, armrests and headrest',
       chapters: [
-        { k: 'Suspension', h: 'Pneumatic or mechanical', p: 'Pneumatic models use an air bellow on 12 V or 24 V; mechanical models use springs, a scissor unit or rubber springs. In a model code, MA marks an air suspension unit and MM a mechanical one.' },
-        { k: 'Back and lumbar', h: 'For sitting upright for hours', p: 'Mechanical lumbar support, backrest adjustment up to 30 degrees, a wrap around or trapezoid backrest. The base is fixed at 116 degrees or adjusts to 5 angles.' },
-        { k: 'Armrests and base', h: 'Set to the cab', p: 'Foldable armrests, a 160 mm slide track, 4 stage height adjustment and, for forklifts, an optional 36 stage turntable.' },
-        { k: 'Finish', h: 'Vinyl, cloth or stitched', p: 'Black, yellow, blue or red vinyl; cloth; stitched finish. Colour and material are chosen per order.' },
+        { m: '50 78', k: 'Suspension', h: 'Pneumatic or mechanical', p: 'Pneumatic models use an air bellow on 12 V or 24 V; mechanical models use springs, a scissor unit or rubber springs. In a model code, MA marks an air suspension unit and MM a mechanical one.' },
+        { m: '60 28', k: 'Back and lumbar', h: 'For sitting upright for hours', p: 'Mechanical lumbar support, backrest adjustment up to 30 degrees, a wrap around or trapezoid backrest. The base is fixed at 116 degrees or adjusts to 5 angles.' },
+        { m: '83 44', k: 'Armrests and base', h: 'Set to the cab', p: 'Foldable armrests, a 160 mm slide track, 4 stage height adjustment and, for forklifts, an optional 36 stage turntable.' },
+        { m: '24 97', k: 'Finish', h: 'Vinyl, cloth or stitched', p: 'Black, yellow, blue or red vinyl; cloth; stitched finish. Colour and material are chosen per order.' },
       ],
     },
     facts: { title: 'In numbers', items: [

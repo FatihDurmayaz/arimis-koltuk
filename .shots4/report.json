@@ -1,0 +1,135 @@
+{
+  "url": "http://127.0.0.1:4400/",
+  "errors": [],
+  "failed": [],
+  "desktop": {
+    "loadMs": 257,
+    "loaderMs": null,
+    "settledMs": null,
+    "vitals": {
+      "lcpMs": 188,
+      "lcpElement": "img",
+      "cls": 0.004
+    },
+    "height": 6559,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "Zemin sarsar.\nKoltuk sönümler."
+    ],
+    "smallTargets": [],
+    "glHidden": [],
+    "title": "Arimis Koltuk Sistemleri | Traktör ve forklift koltukları",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 17
+    },
+    "idleMotion": true,
+    "idleAt": "top"
+  },
+  "mobile": {
+    "throttled": true,
+    "loadMs": 4568,
+    "loaderMs": null,
+    "settledMs": null,
+    "vitals": {
+      "lcpMs": 1156,
+      "lcpElement": "p.hero__lead",
+      "cls": 0
+    },
+    "height": 5206,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "Zemin sarsar.\nKoltuk sönümler."
+    ],
+    "smallTargets": [],
+    "glHidden": [],
+    "title": "Arimis Koltuk Sistemleri | Traktör ve forklift koltukları",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 60,
+      "worstFrameMs": 17
+    }
+  },
+  "files": [
+    "/Users/fatih/Arimis/web/.shots4/d-00-firstpaint.png",
+    "/Users/fatih/Arimis/web/.shots4/d-01-hero.png",
+    "/Users/fatih/Arimis/web/.shots4/d-02-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/d-03-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/d-04-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/d-05-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/d-06-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/d-07-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/k-01-focus.png",
+    "/Users/fatih/Arimis/web/.shots4/k-02-focus.png",
+    "/Users/fatih/Arimis/web/.shots4/k-03-focus.png",
+    "/Users/fatih/Arimis/web/.shots4/k-04-focus.png",
+    "/Users/fatih/Arimis/web/.shots4/h-01-rest.png",
+    "/Users/fatih/Arimis/web/.shots4/h-01-hover.png",
+    "/Users/fatih/Arimis/web/.shots4/m-01-hero.png",
+    "/Users/fatih/Arimis/web/.shots4/m-02-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/m-03-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/m-04-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/m-05-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/m-06-scroll.png",
+    "/Users/fatih/Arimis/web/.shots4/r-01-hero.png",
+    "/Users/fatih/Arimis/web/.shots4/r-02-mid.png"
+  ],
+  "notes": [
+    "desktop FPS runs headless on a software GPU: treat it as a floor, not a measurement of real hardware",
+    "mobile runs at 4x CPU slowdown on slow 4G: mobile.vitals and mobile.scrollFps are the numbers that count",
+    "loadMs: ms from navigation to the load event, null if it had not fired after 30 s (desktop) or 60 s (phone); a heavy page takes long, while visitors see content at vitals.lcpMs. loaderMs: ms until the #loader ended, null when the page has none",
+    "settledMs: ms from navigation by which the first screen stopped changing, never before the fixed wait. null: still changing at the cap, either a long intro or continuous motion (a live shader, video); d-01-hero / m-01-hero tell which. reduced.moving: the screen was still changing 1.5 s after load with reduced motion on"
+  ],
+  "keyboard": {
+    "stops": [
+      "a \"İçeriğe geç\"",
+      "a \"Arimis Koltuk Sistemleri, ana sayfa\"",
+      "a \"Ürünler\"",
+      "a \"Hakkımızda\"",
+      "a \"İletişim\"",
+      "a \"EN English\"",
+      "a \"Teklif iste\"",
+      "a \"Kataloğa git\"",
+      "a \"60 MODEL Traktör ve biçerdöver Pnömatik,\"",
+      "a \"49 MODEL Forklift ve endüstriyel Depo ve\"",
+      "a \"29 MODEL Bahçe bakım Çim biçme ve bahçe \"",
+      "a \"60 MODEL Minder kitleri Oturak ve sırt m\""
+    ],
+    "skipLinkFirst": false,
+    "noVisibleFocus": [],
+    "invisibleFocus": [],
+    "stuck": false
+  },
+  "hover": {
+    "targets": [
+      {
+        "shot": "h-01",
+        "label": "a \"Kataloğa git\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "borderColor",
+          "transform",
+          "translate"
+        ]
+      }
+    ],
+    "noHoverChange": [],
+    "colorOnly": [],
+    "covered": [],
+    "cursorFollower": false
+  },
+  "reduced": {
+    "hiddenText": 0,
+    "moving": false
+  },
+  "a11y": {
+    "violations": [],
+    "serious": 0,
+    "contrastNeedsReview": 35
+  }
+}

@@ -18,7 +18,7 @@ const cs = countries[lang];
       <span class="l2" data-split="lines" data-intro data-delay="0.12">{s.hero.l2}</span>
     </h1>
     <div class="hero__stage" data-stage data-names={JSON.stringify(groundNames)} data-prefix={s.hero.ground}>
-      <Trace ground="drive" amp={34} always tags={{ h: `${s.hero.ground} · ${groundNames.field}`, y: s.hero.seat }} />
+      <Trace ground="drive" amp={34} always />
       <div class="hero__seat" data-ride-seat>
         <div class="hero__seat-inner">
           <div class="hero__seat-drop">
@@ -28,7 +28,10 @@ const cs = countries[lang];
       </div>
     </div>
     <div class="grid hero__foot">
-      <p class="hero__where mono muted"><span>{s.hero.where}</span><span>{lang === 'tr' ? 'Türkiye' : 'Türkiye'}</span></p>
+      <div class="hero__where mono">
+        <p class="legend" aria-hidden="true"><span class="legend__h" data-tag="h"><i></i><span>{`${s.hero.ground} · ${groundNames.field}`}</span></span><span class="legend__y" data-tag="y"><i></i><span>{s.hero.seat}</span></span></p>
+        <p class="muted">{s.hero.where}, Türkiye</p>
+      </div>
       <p class="hero__lead">{s.hero.lead}</p>
       <a class="hero__cta btn" href={u(routes.products[lang])}>{s.hero.cta}<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -63,13 +66,16 @@ const cs = countries[lang];
     <div class="grid exp__body">
       <figure class="exp__fig">
         <div class="exp__frame">
-          <img src={img('p/F10-MA2-160x160.webp')} alt={s.explain.img} width="480" height="480" loading="lazy" />
+          <div class="exp__photo">
+            <img src={img('p/F10-MA2-160x160.webp')} alt={s.explain.img} width="264" height="410" loading="lazy" />
+            <div class="exp__mark" data-mark aria-hidden="true"><span></span></div>
+          </div>
         </div>
         <figcaption class="exp__cap mono"><span>F10 / MA2</span><span><span data-chapter-label>{s.explain.chapters[0].k}</span> <span class="muted tnum" data-chapter-num>01 / 04</span></span></figcaption>
       </figure>
       <div class="exp__chapters">
         {s.explain.chapters.map((c) => (
-          <article class="exp__ch" data-chapter={c.k}>
+          <article class="exp__ch" data-chapter={c.k} data-mark-at={c.m}>
             <p class="label">{c.k}</p>
             <h3 class="h-l">{c.h}</h3>
             <p>{c.p}</p>

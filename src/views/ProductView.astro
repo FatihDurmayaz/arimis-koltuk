@@ -55,7 +55,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Product', name: `Arimis
     </div>
     <section class="related" aria-labelledby="rel">
       <h2 class="label" id="rel">{sp.related}</h2>
-      <div class="cards">{related.map((q) => <Card p={q} lang={lang} />)}</div>
+      <div class="cards">{related.map((q) => <Card p={q} lang={lang} inGroup />)}</div>
     </section>
   </div>
 </Base>

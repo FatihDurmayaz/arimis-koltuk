@@ -72,6 +72,9 @@ export function startUI() {
         onToggle: (st) => {
           if (!st.isActive || !label) return;
           label.textContent = ch.dataset.chapter!;
+          const mark = document.querySelector<HTMLElement>('[data-mark]');
+          const [mx, my] = (ch.dataset.markAt || '50 50').split(' ');
+          if (mark) mark.style.translate = `${mx}% ${my}%`;
           if (num) num.textContent = `${String(i + 1).padStart(2, '0')} / ${String(all.length).padStart(2, '0')}`;
           if (!prefersReducedMotion()) gsap.fromTo(label, { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.5, ease: ease.settle });
         },

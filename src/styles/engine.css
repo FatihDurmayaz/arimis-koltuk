@@ -36,6 +36,7 @@ html.lenis, html.lenis body { height: auto; }
 
 #curtain { position: fixed; inset: 0; z-index: var(--z-curtain); pointer-events: none; visibility: hidden; overflow: hidden; }
 .curtain__panel { position: absolute; inset: 0; background: var(--c-curtain); }
+.curtain__line { position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: var(--c-accent); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

@@ -1,0 +1,4 @@
+
+40 pages crawled from http://127.0.0.1:4400/
+heaviest page /urunler/: ~1176 KB | html 11 | JS 61 (gz) | CSS 7 (gz) | fonts 88 | images 1009
+0 FAIL, 0 WARN

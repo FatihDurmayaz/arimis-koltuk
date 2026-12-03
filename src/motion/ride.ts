@@ -31,14 +31,8 @@ function draw(tr: T, w: number) {
     tr.seat.style.transform = `translate3d(0, ${sy.toFixed(1)}px, 0) rotate(${deg.toFixed(2)}deg)`;
   }
   if (tr.tags) {
-    const ih = Math.round(0.035 * (N - 1));
-    const x = 0.035 * box.width;
-    // each tag sits on the side of its line away from the other line, so they never collide
-    const ph = toPx(tr.out.h[ih]), py = toPx(tr.out.y[ih]), above = ph < py;
-    tr.tags.h.style.transform = `translate3d(${x}px, ${(ph + (above ? -30 : 14)).toFixed(1)}px, 0)`;
-    tr.tags.y.style.transform = `translate3d(${x}px, ${(py + (above ? 14 : -30)).toFixed(1)}px, 0)`;
     const g = groundAt(tr.x + tr.offset + SPAN * 0.5);
-    if (g !== tr.tags.last) { tr.tags.last = g; tr.tags.h.lastChild!.textContent = `${tr.tags.prefix} · ${tr.tags.names[g] ?? g}`; }
+    if (g !== tr.tags.last) { tr.tags.last = g; tr.tags.h.lastElementChild!.textContent = `${tr.tags.prefix} · ${tr.tags.names[g] ?? g}`; }
   }
 }
 
@@ -110,7 +104,7 @@ function collect(): T[] {
   return [...document.querySelectorAll<HTMLElement>('[data-trace]')].map((el, i) => {
     const key = el.dataset.trace as GroundKey | 'drive';
     const stage = el.closest<HTMLElement>('[data-stage]') ?? undefined;
-    const th = el.querySelector<HTMLElement>('[data-tag="h"]'), ty = el.querySelector<HTMLElement>('[data-tag="y"]');
+    const th = stage?.dataset.names ? document.querySelector<HTMLElement>('[data-tag="h"]') : null, ty = stage?.dataset.names ? document.querySelector<HTMLElement>('[data-tag="y"]') : null;
     const names = stage?.dataset.names ? JSON.parse(stage.dataset.names) : {};
     return {
       el, h: el.querySelector('.trace__h')!, y: el.querySelector('.trace__y')!,

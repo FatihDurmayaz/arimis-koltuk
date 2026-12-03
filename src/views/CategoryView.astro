@@ -25,7 +25,7 @@ const n = (k: string) => products.filter((p) => p.cats.includes(k)).length;
       </div>
     </header>
     <div class="cards">
-      {list.map((p, i) => <Card p={p} lang={lang} eager={i < 8} />)}
+      {list.map((p, i) => <Card p={p} lang={lang} eager={i < 8} inGroup />)}
     </div>
     <nav class="others" aria-label={s.category.others}>
       <h2 class="label">{s.category.others}</h2>

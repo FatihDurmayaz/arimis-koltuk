@@ -1,8 +1,8 @@
 ---
-import { routes, catByKey, noteText, type Lang, type Product } from '../data/site';
+import { routes, catByKey, noteText, specText, type Lang, type Product } from '../data/site';
 import { u, img } from '../lib/url';
-interface Props { p: Product; lang: Lang; eager?: boolean }
-const { p, lang, eager } = Astro.props;
+interface Props { p: Product; lang: Lang; eager?: boolean; inGroup?: boolean }
+const { p, lang, eager, inGroup } = Astro.props;
 const cat = catByKey(p.cats[0]);
 ---
 <a class="card" href={u(routes.product(p, lang))} data-card data-code={`${p.code} ${p.note ?? ''} ${noteText(p.note, lang)}`} data-cats={p.cats.join(' ')}>
@@ -11,6 +11,6 @@ const cat = catByKey(p.cats[0]);
   </div>
   <div class="card__meta">
     <span class="card__code">{p.code}</span>
-    <span class="card__cat">{p.note ? noteText(p.note, lang) : cat.name[lang]}</span>
+    <span class="card__cat">{p.note ? noteText(p.note, lang) : inGroup && p.spec[0] ? specText[p.spec[0]][lang] : cat.name[lang]}</span>
   </div>
 </a>

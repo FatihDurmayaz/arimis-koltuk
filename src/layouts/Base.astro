@@ -70,7 +70,7 @@ const org = {
   </head>
   <body>
     <a class="skip-link" href="#main">{s.skip}</a>
-    <div id="curtain" transition:persist="curtain" aria-hidden="true"><div class="curtain__panel"></div></div>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true"><div class="curtain__panel"><div class="curtain__line"></div></div></div>
     <Header lang={lang} alt={alt} current={current} />
     <main id="main" tabindex="-1">
       <slot />
