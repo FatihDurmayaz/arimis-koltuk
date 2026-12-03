@@ -1,0 +1,28 @@
+---
+// A ground trace: grey input line, red damped seat line. Rendered static (SSR, reduced motion);
+// the motion modules animate any [data-trace] they find.
+import { staticTrace, type GroundKey } from '../lib/terrain';
+interface Props { ground: GroundKey | 'drive' | 'flat' | 'end'; class?: string; tags?: { h: string; y: string }; amp?: number; live?: boolean; label?: string; always?: boolean }
+const { ground, class: cls = '', tags, amp = 30, live = true, label, always = false } = Astro.props;
+let d: { h: string; y: string };
+if (ground === 'flat') d = { h: '0,50 1000,50', y: '0,50 1000,50' };
+else if (ground === 'end') {
+  // the 404: the ground runs out and drops away, the seat line stops in mid air
+  const t = staticTrace('field', 1000, 50, amp, 160, 2, 12);
+  const cut = (s: string, max: number) => s.trim().split(' ').filter((pt) => +pt.split(',')[0] <= max).join(' ');
+  d = { h: cut(t.h, 640) + ' 646,62 652,140 660,400', y: cut(t.y, 610) };
+} else d = staticTrace(ground, 1000, 50, amp);
+---
+<div class:list={['trace', cls]} data-trace={live && ground !== 'flat' && ground !== 'end' ? ground : undefined} data-amp={amp} data-always={always ? '' : undefined} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <svg viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
+    <line class="trace__axis" x1="0" y1="50" x2="1000" y2="50" />
+    <polyline class="trace__h" points={d.h} />
+    <polyline class="trace__y" points={d.y} />
+  </svg>
+  {tags && (
+    <>
+      <span class="trace__tag trace__tag--h mono" data-tag="h"><i></i>{tags.h}</span>
+      <span class="trace__tag trace__tag--y mono" data-tag="y"><i></i>{tags.y}</span>
+    </>
+  )}
+</div>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, routes, type Lang } from '../data/site';
+import { img } from '../lib/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang].about;
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+---
+<Base lang={lang} alt={routes.about[other]} current="about" title={s.title} description={s.lead.slice(0, 158)}>
+  <div class="wrap">
+    <header class="phead">
+      <p class="label" style="margin-bottom:1rem">{s.title}</p>
+      <h1 class="display" data-split="lines" data-intro>{s.h1}</h1>
+    </header>
+    <section class="grid about__cols section--tight" aria-label={s.title}>
+      <p class="about__lead">{s.lead}</p>
+      <p class="about__p">{s.p2}</p>
+    </section>
+    <section class="grid mv section">
+      <div data-reveal="up"><h2 class="label">{s.mission}</h2><p>{s.missionText}</p></div>
+      <div data-reveal="up" data-delay="0.08"><h2 class="label">{s.vision}</h2><p>{s.visionText}</p></div>
+    </section>
+    <section class="section--tight" aria-labelledby="q">
+      <h2 class="display h-l" id="q" style="margin-bottom:1.5rem" data-split="lines">{s.quality}</h2>
+      <ol class="qlist">{s.qualityItems.map((q) => <li><span>{q}</span></li>)}</ol>
+    </section>
+    <section class="section" aria-labelledby="f">
+      <h2 class="display h-l" id="f" style="margin-bottom:1.5rem" data-split="lines">{s.fairs}</h2>
+      <ul class="fairs">{s.fairItems.map((f) => <li><span class="mono tnum">{f.y}</span><b>{f.n}</b><span class="muted">{f.c}</span></li>)}</ul>
+      <div class="fairs__imgs">
+        <img src={img('c/Agritechnica-Newsitem-Arimis.webp')} alt={`${s.fairImg}: Agritechnica 2017`} width="528" height="183" loading="lazy" />
+        <img src={img('c/EIMA-Newsitem-Arimis.webp')} alt={`${s.fairImg}: EIMA`} width="528" height="183" loading="lazy" />
+      </div>
+    </section>
+  </div>
+</Base>

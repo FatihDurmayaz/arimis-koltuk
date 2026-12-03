@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Trace from '../components/Trace.astro';
+import { t, routes, products, specText, catByKey, company, fill, noteText, type Lang, type Product } from '../data/site';
+import { u, img } from '../lib/url';
+interface Props { lang: Lang; p: Product }
+const { lang, p } = Astro.props;
+const s = t[lang];
+const sp = s.product;
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+const cat = catByKey(p.cats[0]);
+const isSeat = ['tractor', 'forklift', 'lawn-garden'].includes(cat.key);
+const specs = [noteText(p.note, lang), ...p.spec.map((k) => specText[k]?.[lang])].filter(Boolean) as string[];
+const idx = products.indexOf(p);
+const related = products.filter((q) => q !== p && q.cats.includes(cat.key)).sort((a, b) => Math.abs(products.indexOf(a) - idx) - Math.abs(products.indexOf(b) - idx)).slice(0, 6);
+const mail = (subject: string) => `mailto:${company.email}?subject=${encodeURIComponent(`${subject}: ${p.code}`)}`;
+const desc = `Arimis ${p.code}: ${cat.name[lang]}. ${specs.length ? specs.join(', ') + '.' : cat.short[lang] + '.'} ${lang === 'tr' ? "İnegöl'de üretilir." : 'Made in İnegöl, Türkiye.'}`.slice(0, 160);
+const ld = { '@context': 'https://schema.org', '@type': 'Product', name: `Arimis ${p.code}`, sku: p.code, category: cat.name[lang], brand: { '@type': 'Brand', name: 'Arimis' }, image: p.img ? new URL(img('p/' + p.img), Astro.site).href : undefined, description: desc };
+---
+<Base lang={lang} alt={routes.product(p, other)} current="products" title={`${p.code}, ${p.note ? noteText(p.note, lang) : cat.name[lang]}`} description={desc} jsonLd={ld}>
+  <div class="wrap">
+    <article class="sheet" aria-labelledby="code">
+      <div class="sheet__ph">
+        <span class="sheet__tick"></span><span class="sheet__tick"></span><span class="sheet__tick"></span><span class="sheet__tick"></span>
+        {p.img && <img src={img('p/' + p.img)} alt={fill(sp.photo, { code: p.code, group: cat.name[lang] })} width="480" height="480" fetchpriority="high" data-reveal="up" data-intro />}
+      </div>
+      <div class="sheet__block">
+        <div class="sheet__cell">
+          <nav class="crumbs mono" aria-label={lang === 'tr' ? 'Konum' : 'Breadcrumb'} style="margin-bottom:.75rem"><a href={u(routes.products[lang])}>{s.nav.products}</a><span aria-hidden="true">/</span><a href={u(routes.category(cat, lang))}>{cat.name[lang]}</a></nav>
+          <span class="label">{sp.code}</span>
+          <h1 class="sheet__code" id="code">{p.code}</h1>
+        </div>
+        <div class="sheet__cell"><span class="label">{sp.group}</span><a class="link" href={u(routes.category(cat, lang))}>{cat.name[lang]}</a></div>
+        <div class="sheet__cell">
+          <span class="label">{sp.specs}</span>
+          {specs.length ? <ul class="sheet__specs">{specs.map((x) => <li>{x}</li>)}</ul> : <p class="muted">{sp.noSpecs}</p>}
+        </div>
+        {isSeat && <div class="sheet__cell"><span class="label">{sp.finish}</span><p>{sp.finishText}</p></div>}
+        <div class="sheet__actions">
+          <a class="btn" href={mail(sp.subjectQuote)}>{sp.quote}<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost" href={mail(sp.subjectDrawing)}>{sp.drawing}<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="sheet__strip">
+        <div><span class="label">{sp.sheet}</span><img src={img('c/logo.png')} alt="Arimis" width="233" height="66" loading="lazy" /></div>
+        <div><span class="label">{sp.sheetNo}</span><span class="mono tnum">{String(idx + 1).padStart(3, '0')} / {products.length}</span></div>
+        <div><span class="label">{sp.scale}</span><span>{sp.scaleV}</span></div>
+        <div><span class="label">{t[lang].footer.address}</span><span>İnegöl, TR</span></div>
+      </div>
+    </article>
+    <div class="ptrace">
+      <p class="mono muted">{t[lang].category.ground}: {cat.groundName[lang]}</p>
+      <div class="ptrace__line" data-stage><Trace ground={cat.ground} amp={28} always label={`${t[lang].category.ground}: ${cat.groundName[lang]}`} /></div>
+    </div>
+    <section class="related" aria-labelledby="rel">
+      <h2 class="label" id="rel">{sp.related}</h2>
+      <div class="cards">{related.map((q) => <Card p={q} lang={lang} />)}</div>
+    </section>
+  </div>
+</Base>

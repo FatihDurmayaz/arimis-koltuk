@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { t, routes, categories, products, fill, type Lang } from '../data/site';
+import { u } from '../lib/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+const n = (k: string) => products.filter((p) => p.cats.includes(k)).length;
+---
+<Base lang={lang} alt={routes.products[other]} current="products" title={s.catalog.title} description={fill(s.catalog.lead, { n: products.length })}>
+  <div class="wrap" data-catalog>
+    <header class="phead">
+      <div class="grid phead__row">
+        <h1 class="display" data-split="lines" data-intro>{s.catalog.title}</h1>
+        <p>{fill(s.catalog.lead, { n: products.length })}</p>
+      </div>
+    </header>
+    <div class="filters">
+      <div class="chips" role="group" aria-label={s.catalog.groups}>
+        <button class="chip" type="button" data-chip="all" aria-pressed="true">{s.catalog.all}<small>{products.length}</small></button>
+        {categories.map((c) => <button class="chip" type="button" data-chip={c.key} aria-pressed="false">{c.name[lang]}<small>{n(c.key)}</small></button>)}
+      </div>
+      <label class="search">
+        <span class="sr-only">{s.catalog.searchLabel}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder={s.catalog.search} data-q autocomplete="off" spellcheck="false" />
+      </label>
+    </div>
+    <p class="count mono muted" data-count data-tpl={s.catalog.count} aria-live="polite">{fill(s.catalog.count, { n: products.length })}</p>
+    <div class="cards">
+      {products.map((p, i) => <Card p={p} lang={lang} eager={i < 8} />)}
+    </div>
+    <p class="empty" data-empty hidden>{s.catalog.none}</p>
+    <nav class="others" aria-label={s.catalog.groups}>
+      <h2 class="label">{s.catalog.groups}</h2>
+      <ul>{categories.map((c) => <li><a class="chip" href={u(routes.category(c, lang))}>{c.name[lang]}<small>{n(c.key)}</small></a></li>)}</ul>
+    </nav>
+  </div>
+</Base>

@@ -1,0 +1,37 @@
+---
+import { t, routes, company, type Lang } from '../data/site';
+import { u, img } from '../lib/url';
+interface Props { lang: Lang; alt: string; current?: 'products' | 'about' | 'contact' }
+const { lang, alt, current } = Astro.props;
+const s = t[lang].nav;
+const items = [
+  { k: 'products', href: routes.products[lang], label: s.products },
+  { k: 'about', href: routes.about[lang], label: s.about },
+  { k: 'contact', href: routes.contact[lang], label: s.contact },
+] as const;
+---
+<header class="hdr">
+  <a class="hdr__logo" href={u(routes.home[lang])} aria-label={`${t[lang].siteTitle}, ${lang === 'tr' ? 'ana sayfa' : 'home'}`}>
+    <img src={img('c/logo.png')} alt="Arimis" width="233" height="66" />
+  </a>
+  <nav class="hdr__nav" aria-label={lang === 'tr' ? 'Ana menü' : 'Main'}>
+    <ul>
+      {items.map((i) => <li><a class="draw" href={u(i.href)} aria-current={current === i.k ? 'page' : undefined}>{i.label}</a></li>)}
+    </ul>
+    <a class="hdr__lang" href={u(alt)} hreflang={lang === 'tr' ? 'en' : 'tr'} lang={lang === 'tr' ? 'en' : 'tr'} aria-label={s.langLabel} data-astro-reload>{s.langShort}</a>
+    <a class="btn btn--small" href={u(routes.contact[lang])}>{s.quote}<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="mnav" data-menu-open>{s.menu}</button>
+  </nav>
+</header>
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label={s.menu} data-menu>
+  <button class="mnav__close" type="button" data-menu-close><span>{s.close}</span></button>
+  <ul>
+    <li><a href={u(routes.home[lang])}>{lang === 'tr' ? 'Ana sayfa' : 'Home'}</a></li>
+    {items.map((i) => <li><a href={u(i.href)} aria-current={current === i.k ? 'page' : undefined}>{i.label}</a></li>)}
+    <li><a href={u(alt)} hreflang={lang === 'tr' ? 'en' : 'tr'} lang={lang === 'tr' ? 'en' : 'tr'} data-astro-reload>{s.langLabel}</a></li>
+  </ul>
+  <div class="mnav__foot">
+    <a href={`mailto:${company.email}`}>{company.email}</a>
+    <a href={company.phoneHref}>{company.phone}</a>
+  </div>
+</div>

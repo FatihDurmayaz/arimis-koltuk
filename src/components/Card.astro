@@ -1,0 +1,16 @@
+---
+import { routes, catByKey, noteText, type Lang, type Product } from '../data/site';
+import { u, img } from '../lib/url';
+interface Props { p: Product; lang: Lang; eager?: boolean }
+const { p, lang, eager } = Astro.props;
+const cat = catByKey(p.cats[0]);
+---
+<a class="card" href={u(routes.product(p, lang))} data-card data-code={`${p.code} ${p.note ?? ''} ${noteText(p.note, lang)}`} data-cats={p.cats.join(' ')}>
+  <div class="card__ph">
+    {p.img && <img src={img('p/' + p.img)} alt="" width="240" height="240" loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+  </div>
+  <div class="card__meta">
+    <span class="card__code">{p.code}</span>
+    <span class="card__cat">{p.note ? noteText(p.note, lang) : cat.name[lang]}</span>
+  </div>
+</a>

@@ -1,0 +1,85 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { t, company, type Lang } from '../data/site';
+import { u } from '../lib/url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import archivo from '../fonts/archivo-100_900-normal.woff2?url';
+import '../styles/tokens.css';
+import '../styles/engine.css';
+import '../styles/site.css';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  alt: string;               // same page in the other language
+  current?: 'products' | 'about' | 'contact';
+  image?: string;
+  jsonLd?: object;
+  noFooter?: boolean;
+}
+const { lang, title, description, alt, current, image = '/og.png', jsonLd, noFooter } = Astro.props;
+const s = t[lang];
+const fullTitle = title ? `${title} | ${s.siteTitle}` : `${s.siteTitle} | ${lang === 'tr' ? 'Traktör ve forklift koltukları' : 'Tractor and forklift seats'}`;
+const desc = description ?? s.siteDesc;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const altUrl = new URL(u(alt), site).href;
+const ogImage = new URL(u(image), site).href;
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: company.legalName, alternateName: 'Arimis Seating Systems',
+  url: new URL(u('/'), site).href, logo: new URL(u('/img/c/logo.png'), site).href, email: company.email, telephone: company.phone, faxNumber: company.fax,
+  address: { '@type': 'PostalAddress', streetAddress: company.street, addressLocality: 'İnegöl', addressRegion: 'Bursa', addressCountry: 'TR' },
+};
+---
+<!doctype html>
+<html lang={lang} transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={lang === 'tr' ? 'en' : 'tr'} href={altUrl} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={u('/sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={s.siteTitle} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ? [org, jsonLd] : org)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{s.skip}</a>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true"><div class="curtain__panel"></div></div>
+    <Header lang={lang} alt={alt} current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    {!noFooter && <Footer lang={lang} alt={alt} />}
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      start(setupMotion);
+    </script>
+  </body>
+</html>

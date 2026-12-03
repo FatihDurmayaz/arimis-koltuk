@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Trace from '../components/Trace.astro';
+import { t, routes, categories, products, fill, type Lang, type Category } from '../data/site';
+import { u } from '../lib/url';
+interface Props { lang: Lang; cat: Category }
+const { lang, cat } = Astro.props;
+const s = t[lang];
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+const list = products.filter((p) => p.cats.includes(cat.key));
+const n = (k: string) => products.filter((p) => p.cats.includes(k)).length;
+---
+<Base lang={lang} alt={routes.category(cat, other)} current="products" title={cat.name[lang]} description={`${cat.intro[lang]} ${fill(s.category.models, { n: list.length })}.`.slice(0, 160)}>
+  <div class="wrap">
+    <header class="phead">
+      <nav class="crumbs mono" aria-label={lang === 'tr' ? 'Konum' : 'Breadcrumb'}><a href={u(routes.products[lang])}>{s.category.back}</a><span aria-hidden="true">/</span><span aria-current="page">{cat.name[lang]}</span></nav>
+      <div class="grid phead__row">
+        <h1 class="display" data-split="lines" data-intro>{cat.name[lang]}</h1>
+        <p>{cat.intro[lang]}</p>
+      </div>
+      <div class="chead__meta mono muted"><span class="tnum">{fill(s.category.models, { n: list.length })}</span><span>{s.category.ground}: {cat.groundName[lang]}</span></div>
+      <div class="chead__trace" data-stage>
+        <Trace ground={cat.ground} amp={30} always label={`${s.category.ground}: ${cat.groundName[lang]}`} />
+      </div>
+    </header>
+    <div class="cards">
+      {list.map((p, i) => <Card p={p} lang={lang} eager={i < 8} />)}
+    </div>
+    <nav class="others" aria-label={s.category.others}>
+      <h2 class="label">{s.category.others}</h2>
+      <ul>{categories.filter((c) => c.key !== cat.key).map((c) => <li><a class="chip" href={u(routes.category(c, lang))}>{c.name[lang]}<small>{n(c.key)}</small></a></li>)}</ul>
+    </nav>
+  </div>
+</Base>

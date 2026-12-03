@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, routes, company, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang].contact;
+const f = t[lang].footer;
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+---
+<Base lang={lang} alt={routes.contact[other]} current="contact" title={s.title} description={`${s.lead} ${company.street}, ${company.city}.`.slice(0, 160)}>
+  <div class="wrap">
+    <header class="phead">
+      <div class="grid phead__row">
+        <h1 class="display" data-split="lines" data-intro>{s.h1}</h1>
+        <p>{s.lead}</p>
+      </div>
+    </header>
+    <div class="grid ct section--tight">
+      <div class="ct__info">
+        <dl>
+          <div><dt class="label">{f.mail}</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+          <div><dt class="label">{f.phone}</dt><dd><a href={company.phoneHref}>{company.phone}</a></dd></div>
+          <div><dt class="label">{f.fax}</dt><dd>{company.fax}</dd></div>
+          <div><dt class="label">{f.address}</dt><dd><address style="font-style:normal">{company.street}<br />{company.city}<br />{company.country[lang]}</address></dd></div>
+        </dl>
+        <p style="margin-top:1.75rem"><a class="btn btn--ghost" href={company.maps} target="_blank" rel="noopener">{s.directions}<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+      </div>
+      <form class="ct__form" data-quote-form data-to={company.email} data-subject={s.web}>
+        <h2 class="h-m">{s.form}</h2>
+        <p class="note">{s.formNote}</p>
+        <div class="row2">
+          <label class="field"><span>{s.name}</span><input name="name" required autocomplete="name" /></label>
+          <label class="field"><span>{s.company}</span><input name="company" autocomplete="organization" /></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span>{s.email}</span><input name="email" type="email" required autocomplete="email" /></label>
+          <label class="field"><span>{s.phone}</span><input name="phone" type="tel" autocomplete="tel" /></label>
+        </div>
+        <label class="field"><span>{s.models}</span><input name="models" spellcheck="false" /></label>
+        <label class="field"><span>{s.message}</span><textarea name="message" required></textarea></label>
+        <button class="btn" type="submit" style="justify-self:start">{s.send}<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+  </div>
+</Base>

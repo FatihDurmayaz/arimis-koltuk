@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Trace from '../components/Trace.astro';
+import { t, routes, categories, products, countries, fill, type Lang } from '../data/site';
+import { u, img } from '../lib/url';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+const groundNames = Object.fromEntries(categories.map((c) => [c.ground, c.groundName[lang]]));
+const count = (k: string) => products.filter((p) => p.cats.includes(k)).length;
+const cs = countries[lang];
+---
+<Base lang={lang} alt={routes.home[other]}>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <h1 class="hero__title display" id="hero-title">
+      <span data-split="lines" data-intro>{s.hero.l1}</span>
+      <span class="l2" data-split="lines" data-intro data-delay="0.12">{s.hero.l2}</span>
+    </h1>
+    <div class="hero__stage" data-stage data-names={JSON.stringify(groundNames)} data-prefix={s.hero.ground}>
+      <Trace ground="drive" amp={34} always tags={{ h: `${s.hero.ground} · ${groundNames.field}`, y: s.hero.seat }} />
+      <div class="hero__seat" data-ride-seat>
+        <div class="hero__seat-inner">
+          <div class="hero__seat-drop">
+            <img src={img('hero-seat.webp')} alt={s.explain.img} width="242" height="362" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid hero__foot">
+      <p class="hero__where mono muted"><span>{s.hero.where}</span><span>{lang === 'tr' ? 'Türkiye' : 'Türkiye'}</span></p>
+      <p class="hero__lead" data-reveal="fade" data-intro data-delay="0.5">{s.hero.lead}</p>
+      <a class="hero__cta btn" href={u(routes.products[lang])}>{s.hero.cta}<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="idx-title">
+    <div class="grid idx__head">
+      <h2 class="display h-xl" id="idx-title" data-split="lines">{s.index.title}</h2>
+      <p>{s.index.lead}</p>
+    </div>
+    <ul class="idx__list" data-index>
+      {categories.map((c) => (
+        <li>
+          <a class="idx__row" href={u(routes.category(c, lang))} data-row data-img={img('c/' + c.img)}>
+            <img class="idx__thumb" src={img('c/' + c.img)} alt="" width="160" height="160" loading="lazy" />
+            <span class="idx__count mono muted tnum">{count(c.key)} {s.index.models}</span>
+            <span class="idx__name">{c.name[lang]}<span class="idx__short">{c.short[lang]}</span></span>
+            <span class="idx__ground mono muted">{s.index.ground}: {c.groundName[lang]}</span>
+            <Trace ground={c.ground} class="idx__trace" amp={26} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <figure class="idx__preview" data-preview aria-hidden="true"><img src={img('c/' + categories[0].img)} alt="" width="320" height="240" /></figure>
+  </section>
+
+  <section class="section--airy wrap" aria-labelledby="exp-title">
+    <div class="grid exp__head">
+      <h2 class="display h-xl" id="exp-title" data-split="lines">{s.explain.title}</h2>
+      <p>{s.explain.lead}</p>
+    </div>
+    <div class="grid exp__body">
+      <figure class="exp__fig">
+        <div class="exp__frame">
+          <img src={img('p/F10-MA2-160x160.webp')} alt={s.explain.img} width="480" height="480" loading="lazy" />
+        </div>
+        <figcaption class="exp__cap mono"><span>F10 / MA2</span><span><span data-chapter-label>{s.explain.chapters[0].k}</span> <span class="muted tnum" data-chapter-num>01 / 04</span></span></figcaption>
+      </figure>
+      <div class="exp__chapters">
+        {s.explain.chapters.map((c) => (
+          <article class="exp__ch" data-chapter={c.k}>
+            <p class="label">{c.k}</p>
+            <h3 class="h-l">{c.h}</h3>
+            <p>{c.p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight wrap" aria-labelledby="facts-title">
+    <h2 class="label facts__title" id="facts-title">{s.facts.title}</h2>
+    <dl class="facts__list">
+      {s.facts.items.map((f) => (
+        <div class="facts__item" data-reveal="up">
+          <dt>{f.l}</dt>
+          <dd>{fill(f.v, { n: products.length })}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="facts__cert mono">{s.facts.certs}</p>
+  </section>
+
+  <section class="section--airy wrap" aria-labelledby="exp2-title">
+    <h2 class="label export__title" id="exp2-title">{s.export.title}</h2>
+    <p class="export__text" data-split="lines">
+      {s.export.pre}{' '}
+      {cs.map((c, i) => (
+        <><b>{c}</b>{i < cs.length - 2 ? ', ' : i === cs.length - 2 ? (lang === 'tr' ? ' ve ' : ' and ') : ''}</>
+      ))}
+      {s.export.post}
+    </p>
+  </section>
+</Base>

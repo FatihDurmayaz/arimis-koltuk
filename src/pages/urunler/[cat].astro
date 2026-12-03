@@ -1,0 +1,7 @@
+---
+import CategoryView from '../../views/CategoryView.astro';
+import { categories } from '../../data/site';
+export const getStaticPaths = () => categories.map((c) => ({ params: { cat: c.slug.tr }, props: { c } }));
+const { c } = Astro.props;
+---
+<CategoryView lang="tr" cat={c} />

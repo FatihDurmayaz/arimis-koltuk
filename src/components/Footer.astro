@@ -1,0 +1,28 @@
+---
+import { t, routes, company, categories, type Lang } from '../data/site';
+import { u } from '../lib/url';
+import Trace from './Trace.astro';
+interface Props { lang: Lang; alt: string }
+const { lang, alt } = Astro.props;
+const s = t[lang];
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <Trace ground="flat" class="ftr__trace" live={false} />
+  <a class="ftr__big" href={u(routes.contact[lang])}><span class="ftr__word">{s.footer.big}</span><svg class="ftr__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  <p class="ftr__lead">{s.footer.lead}</p>
+  <div class="grid ftr__cols">
+    <div class="ftr__col"><span class="label">{s.footer.mail}</span><a class="u" href={`mailto:${company.email}`}>{company.email}</a></div>
+    <div class="ftr__col"><span class="label">{s.footer.phone}</span><a class="u" href={company.phoneHref}>{company.phone}</a><span class="label" style="margin-top:.6rem">{s.footer.fax}</span><span>{company.fax}</span></div>
+    <div class="ftr__col"><span class="label">{s.footer.address}</span><address style="font-style:normal">{company.street}<br />{company.city}, {company.country[lang]}</address></div>
+    <div class="ftr__col"><span class="label">{s.nav.products}</span>{categories.map((c) => <a class="u" href={u(routes.category(c, lang))}>{c.name[lang]}</a>)}</div>
+  </div>
+  <div class="ftr__legal">
+    <span>© {year} {s.footer.rights}</span>
+    <nav aria-label={lang === 'tr' ? 'Alt menü' : 'Footer'}>
+      <a href={u(routes.about[lang])}>{s.nav.about}</a>
+      <a href={u(routes.contact[lang])}>{s.nav.contact}</a>
+      <a href={u(alt)} hreflang={lang === 'tr' ? 'en' : 'tr'} lang={lang === 'tr' ? 'en' : 'tr'} data-astro-reload>{s.nav.langLabel}</a>
+    </nav>
+  </div>
+</footer>
