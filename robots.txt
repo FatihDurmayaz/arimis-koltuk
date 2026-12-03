@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fatihdurmayaz.github.io/arimis-koltuk/sitemap-index.xml
